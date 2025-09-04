@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Nazhril Rizky Alfiansyah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Light Theme */
+            --background-primary: #f9f9f9;
+            --background-card: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --accent-color: #007bff;
+            --border-color: #e0e0e0;
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme */
+            --background-primary: #121212;
+            --background-card: #1e1e1e;
+            --text-primary: #f9f9f9;
+            --text-secondary: #aaaaaa;
+            --accent-color: #61dafb;
+            --border-color: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Header --- */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: var(--background-card);
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .nav-link a:hover {
+            color: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 100vh;
+            gap: 2rem;
+        }
+
+        .hero__profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero__name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-top: 1rem;
+        }
+
+        .hero__title {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .hero__tagline {
+            font-size: 1rem;
+            max-width: 600px;
+            color: var(--text-secondary);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--background-primary);
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- About Section --- */
+        .about-section {
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .about-text {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background-color: var(--border-color);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+        
+        [data-theme="dark"] .skill-tag {
+            background-color: #2a2a2a;
+        }
+        
+        .skill-tag:hover {
+            background-color: var(--accent-color);
+            color: var(--background-primary);
+        }
+
+        /* --- Projects Section --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: var(--background-card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .project-card .button {
+            display: inline-block;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+        
+        .project-card .button:hover {
+            transform: scale(1.05);
+        }
+        
+        /* --- Contact Section --- */
+        .contact-section {
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 2rem;
+        }
+
+        .contact-info a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        
+        .contact-info a:hover {
+            color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+        
+        .social-icons {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .social-icons a {
+            color: var(--text-primary);
+            font-size: 1.8rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent-color);
+            transform: scale(1.1);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 5%;
+            }
+            
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .logo, .theme-toggle {
+                align-self: flex-start;
+                margin-top: 10px;
+            }
+            
+            .hero__name {
+                font-size: 2rem;
+            }
+            
+            .cta-button {
+                padding: 10px 20px;
+                margin-top: 1.5rem;
+            }
+            
+            section {
+                padding: 60px 5%;
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+    
+    <header class="header">
+        <a href="#" class="logo">[X-PPLG 3]</a>
+        <nav>
+            <ul class="nav-links">
+                <li class="nav-link"><a href="#about">Tentang</a></li>
+                <li class="nav-link"><a href="#projects">Projek</a></li>
+                <li class="nav-link"><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark and light theme">
+            <i class="fas fa-moon"></i>
+        </button>
+    </header>
+
+    <section id="hero" class="hero">
+        <img src="https://plus.unsplash.com/premium_photo-1756147641535-6232626a4cb8?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%" alt="Foto Profil Rizky MR" class="hero__profile-pic">
+        <h1 class="hero__name">[NAZHRIL R.A]</h1>
+        <h2 class="hero__title">[UI/UX Designer & Front-End Developer]</h2>
+        <p class="hero__tagline">[Menciptakan pengalaman digital yang intuitif dan memukau.]</p>
+        <a href="#projects" class="cta-button">Lihat Projek Saya</a>
+    </section>
+    
+    <section id="about" class="about-section">
+        <h2 class="section-title">Tentang Saya</h2>
+        <div class="about-content">
+            <p class="about-text">
+                Saya adalah seorang [UI/UX Designer & Front-End Developer] dengan passion yang mendalam dalam menciptakan antarmuka digital yang tidak hanya indah secara visual, tetapi juga fungsional dan mudah digunakan. Dengan kombinasi keahlian desain dan pengembangan, saya berdedikasi untuk membangun solusi web yang mengutamakan pengalaman pengguna yang luar biasa. Saya percaya bahwa desain yang baik adalah hasil dari empati, perhatian terhadap detail, dan pemahaman teknis yang kuat.
+            </p>
+            <div class="skill-tags">
+                <span class="skill-tag">Figma</span>
+                <span class="skill-tag">HTML5</span>
+                <span class="skill-tag">CSS3</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">Git</span>
+                <span class="skill-tag">Responsive Design</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Proyek Pilihan</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="https://plus.unsplash.com/premium_photo-1683288706157-9913483dffc8?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Gambar Proyek 1">
+                <div class="project-info">
+                    <h3 class="project-title">Desain Ulang Aplikasi E-commerce</h3>
+                    <p class="project-description">Merancang ulang alur pengguna dan antarmuka untuk meningkatkan konversi dan kepuasan pengguna.</p>
+                    <a href="#" class="button">Lihat Detail &rarr;</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1563753159011-f1d8b8272c8c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Gambar Proyek 2">
+                <div class="project-info">
+                    <h3 class="project-title">Sistem Dashboard Analitik</h3>
+                    <p class="project-description">Mengembangkan dashboard interaktif untuk memvisualisasikan data dan insights secara real-time.</p>
+                    <a href="#" class="button">Lihat Detail &rarr;</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1676139034007-6a0a01b2d937?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Gambar Proyek 3">
+                <div class="project-info">
+                    <h3 class="project-title">Aplikasi Mobile Portofolio</h3>
+                    <p class="project-description">Membuat aplikasi mobile untuk menampilkan karya seni dengan UX yang mulus dan intuitif.</p>
+                    <a href="#" class="button">Lihat Detail &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2 class="section-title">Hubungi Saya</h2>
+        <div class="contact-info">
+            <a href="mailto:nazhril@example.com">nazhril@example.com</a>
+        </div>
+        <div class="social-icons">
+            <a href="#" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        © 2025 [nazhril]. Dibuat dengan sepenuh hati.
+    </footer>
+    
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        themeToggle.addEventListener('click', () => {
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.setAttribute('data-theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        });
+    </script>
+</body>
+</html>
